@@ -19,7 +19,7 @@ The generator lets users:
 - [_css/bootstrap.min.css](./_css/bootstrap.min.css) and [_css/daterangepicker.css](./_css/daterangepicker.css): runtime vendor styles used by the form
 - [_css/style.css](./_css/style.css): toolkit-aligned styling and responsive layout
 - [_img](./_img): lightweight runtime image assets used by the page shell
-- [_js/jquery-3.3.1.min.js](./_js/jquery-3.3.1.min.js), [_js/bootstrap.bundle.min.js](./_js/bootstrap.bundle.min.js), [_js/bootstrap-input-spinner.js](./_js/bootstrap-input-spinner.js), [_js/moment.min.js](./_js/moment.min.js), [_js/daterangepicker.min.js](./_js/daterangepicker.min.js), and [_js/FileSaver.min.js](./_js/FileSaver.min.js): minimal browser-side third-party runtime dependencies
+- [_js/jquery-3.7.1.min.js](./_js/jquery-3.7.1.min.js), [_js/bootstrap.bundle.min.js](./_js/bootstrap.bundle.min.js), [_js/bootstrap-input-spinner.js](./_js/bootstrap-input-spinner.js), [_js/moment-2.31.0.min.js](./_js/moment-2.31.0.min.js), [_js/daterangepicker.min.js](./_js/daterangepicker.min.js), and [_js/FileSaver.min.js](./_js/FileSaver.min.js): minimal browser-side third-party runtime dependencies
 - [_js/consent-app.js](./_js/consent-app.js): UI flow, form binding and preview/export actions
 - [_js/consent-state.js](./_js/consent-state.js): defaults, normalization and validation
 - [_js/consent-content.js](./_js/consent-content.js): text snippets, placeholder replacement and document model generation
