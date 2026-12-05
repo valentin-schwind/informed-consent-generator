@@ -87,6 +87,12 @@ html[data-bs-theme="dark"],
     --bs-btn-active-border-color: #75b798;
 }
 
+/* .bg-light keeps its light grey in Bootstrap's dark mode; use the dark tertiary surface instead. */
+[data-bs-theme="dark"] .bg-light {
+    background-color: var(--bs-tertiary-bg) !important;
+    color: var(--bs-body-color);
+}
+
 /* Logo pair: light lettering variant only in the dark theme (print forces the light theme). */
 html:not([data-bs-theme="dark"]) .toolkit-logo-dark { display: none !important; }
 [data-bs-theme="dark"] .toolkit-logo-light { display: none !important; }
