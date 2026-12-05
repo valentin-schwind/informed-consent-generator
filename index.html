@@ -3,6 +3,22 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+        // Follow the operating-system colour preference (Bootstrap 5.3 colour modes); print is always light.
+        (function () {
+            var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+            var root = document.documentElement;
+            function applyTheme() {
+                root.setAttribute("data-bs-theme", media && media.matches ? "dark" : "light");
+            }
+            applyTheme();
+            if (media && media.addEventListener) media.addEventListener("change", applyTheme);
+            else if (media && media.addListener) media.addListener(applyTheme);
+            window.addEventListener("beforeprint", function () { root.setAttribute("data-bs-theme", "light"); });
+            window.addEventListener("afterprint", applyTheme);
+        })();
+    </script>
     <meta http-equiv="content-type" content="text/html; charset=utf-8" />
     <meta name="author" content="Valentin Schwind" />
     <meta name="description" content="Browser-based informed consent generator for HCI user studies. Create, preview, save, and export informed consent forms in HTML and PDF without a server or backend." />
@@ -12,7 +28,7 @@
     <meta name="apple-mobile-web-app-title" content="Consent Generator" />
     <link rel="canonical" href="https://hci-studies.org/informed-consent-generator/" />
 
-    <link rel="stylesheet" href="_css/bootstrap.min.css" />
+    <link rel="stylesheet" href="_css/bootstrap-5.3.9.min.css" />
     <link rel="stylesheet" href="_css/daterangepicker.css" />
     <link rel="stylesheet" href="_css/bootstrap-icons.css" />
     <link rel="stylesheet" href="_css/style.css" />
@@ -67,10 +83,11 @@
             }
         }
     </script>
+    <link rel="stylesheet" href="_css/dark-mode.css?v=2026-12-04" />
 </head>
 <body>
     <script src="_js/jquery-3.7.1.min.js"></script>
-    <script src="_js/bootstrap.bundle.min.js"></script>
+    <script src="_js/bootstrap-5.3.9.bundle.min.js"></script>
     <script src="_js/bootstrap-input-spinner.js"></script>
     <script src="_js/moment-2.31.0.min.js"></script>
     <script src="_js/daterangepicker.min.js"></script>
@@ -90,7 +107,7 @@
                     <header class="page-header">
                         <div class="logo-row">
                             <a href="https://hci-studies.org/" target="_blank" rel="noopener noreferrer">
-                                <img src="_img/hdmlogo.png" class="header-logo" alt="HdM logo" width="72" style="width: 72px; min-width: 72px; max-width: 72px; height: auto;" />
+                                <img src="_img/hdmlogo.png" class="header-logo toolkit-logo-light" alt="HdM logo" width="72" style="width: 72px; min-width: 72px; max-width: 72px; height: auto;" /><img src="_img/hdmlogo-dark.png" class="header-logo toolkit-logo-dark" alt="HdM logo" width="72" style="width: 72px; min-width: 72px; max-width: 72px; height: auto;" />
                             </a>
                         </div>
 
@@ -305,7 +322,7 @@
                         </nav>
                         <div class="tab-content">
                             <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"><div id="previewPDF" class="preview-pdf" aria-label="PDF preview"></div></div>
-                            <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab"><article id="previewHTML" class="preview-html" aria-live="polite"></article></div>
+                            <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab"><article id="previewHTML" data-bs-theme="light" class="preview-html" aria-live="polite"></article></div>
                         </div>
                     </div>
                 </div>
